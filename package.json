@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-loginwa",
+  "version": "0.1.0",
+  "description": "Official n8n community nodes for LoginWA WhatsApp API - send text, images, PDFs (URL or binary/base64), OTP, reverse OTP, check numbers, list groups, and receive HMAC-verified WhatsApp webhooks.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "whatsapp",
+    "whatsapp-api",
+    "whatsapp-bot",
+    "loginwa",
+    "otp",
+    "webhook",
+    "messaging"
+  ],
+  "license": "MIT",
+  "homepage": "https://loginwa.com/integrations",
+  "author": {
+    "name": "LoginWA",
+    "email": "dev@loginwa.com",
+    "url": "https://loginwa.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/satuapps/n8n-nodes-loginwa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/satuapps/n8n-nodes-loginwa/issues"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/LoginWaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/LoginWa/LoginWa.node.js",
+      "dist/nodes/LoginWaTrigger/LoginWaTrigger.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc && node scripts/copy-assets.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.0"
+  }
+}
